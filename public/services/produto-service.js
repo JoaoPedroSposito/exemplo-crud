@@ -1,4 +1,5 @@
 export class ProdutoService {
+    
     constructor() {
         this.urlBase = "/produtos";
     }
@@ -20,6 +21,24 @@ export class ProdutoService {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify(produto)
+        });
+        return resposta.json();
+    }
+
+    async atualizarProduto(id, produto) {
+        const resposta = await fetch(`${this.urlBase}/${id}` ,{
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(produto),
+        });
+        return resposta.json();
+    }
+
+    async excluirProduto(id) {
+        const resposta = await fetch(`${this.urlBase}/${id}`,{
+            method: "DELETE",
         });
         return resposta.json();
     }
